@@ -26,11 +26,7 @@ export const newsItems: NewsItem[] = [
     dateTime: "2026-11-30",
     category: "重要なお知らせ",
     title: "ポータブル電源「IBP-500S」自主回収・点検のご案内とお詫び",
-    summary: "対象シリアル番号は21050001～21050100です。確認方法と返送手順をご案内します。",
-    relatedLink: {
-      label: "製品サポートのお問い合わせフォーム",
-      href: "/contact/support/"
-    }
+    summary: "対象シリアル番号は21050001～21050100です。確認方法と返送手順をご案内します。"
   },
   {
     slug: "corporate-site-renewal",
