@@ -1,0 +1,13 @@
+version: 1
+registry_id: project_connections
+catalog_source:
+  mode: project_local
+  locator_ref: project_rule:connection_catalog
+  revision: null
+execution_profiles: []
+connections: []
+
+# execution_profiles record non-secret technical capability and access-method
+# expectations for Desktop, CLI/container, local terminal, or remote hosts.
+# They never grant task authority. A connection may optionally bind allowed and
+# preferred profiles plus bounded handoff and receipt-readback command refs.

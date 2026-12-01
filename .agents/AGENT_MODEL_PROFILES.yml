@@ -1,4 +1,4 @@
-version: 2
+version: 4
 capability_tiers:
   luna:
     level: low
@@ -45,12 +45,12 @@ task_classes:
   D:
     label: high_impact
     default_capability_tier: sol
-    requires_independent_review: true
-    requires_human_approval_when_state_changing: true
+    requires_independent_review: false
+    authority_policy_decides_state_change: true
     examples:
-      - production
+      - protected_live
       - security
-      - customer_data
+      - protected_customer_data
       - destructive_change
 
 model_profiles:
@@ -60,7 +60,7 @@ model_profiles:
       - gpt-5.3-codex-spark
     capability_tier: luna
     quota_pool: codex_spark
-    availability: runtime_check_required
+    availability: use_then_adjust
     preferred_agent_name: medaka
     intended_use:
       - coding
@@ -70,11 +70,14 @@ model_profiles:
     fallback_profile: standard_luna
 
   standard_luna:
-    model_label: Environment-selected Luna capability model
-    runtime_model_candidates: []
+    model_label: GPT-6 Luna preferred with legacy Luna fallback
+    runtime_model_candidates:
+      - gpt-6-luna
+      - gpt-5.6-luna
+    reasoning_effort: medium
     capability_tier: luna
     quota_pool: general
-    availability: runtime_check_required
+    availability: use_then_adjust
     preferred_agent_name: aji
     intended_use:
       - mechanical
@@ -83,11 +86,14 @@ model_profiles:
     fallback_profile: standard_terra
 
   standard_terra:
-    model_label: Environment-selected Terra capability model
-    runtime_model_candidates: []
+    model_label: GPT-6 Sol for standard capability with legacy Terra fallback
+    runtime_model_candidates:
+      - gpt-6-sol
+      - gpt-5.6-terra
+    reasoning_effort: medium
     capability_tier: terra
     quota_pool: general
-    availability: runtime_check_required
+    availability: use_then_adjust
     preferred_agent_name: hirame
     intended_use:
       - general_implementation
@@ -97,11 +103,14 @@ model_profiles:
     fallback_profile: standard_sol
 
   standard_sol:
-    model_label: Environment-selected Sol capability model
-    runtime_model_candidates: []
+    model_label: GPT-6 Sol preferred with legacy Sol fallback
+    runtime_model_candidates:
+      - gpt-6-sol
+      - gpt-5.6-sol
+    reasoning_effort: high
     capability_tier: sol
     quota_pool: general
-    availability: runtime_check_required
+    availability: use_then_adjust
     preferred_agent_name: maguro
     intended_use:
       - architecture

@@ -8,22 +8,10 @@
 - Environments: local development、GitHub Pages review、Cloudflare Pages staging（導入予定）、mixhost production
 - Human approval owner: TAKIWAKI Daisuke
 
-## Sub-agent Display-name Runtime
+## Agent workflow
 
-- Creation-time name field or tool: Codex sub-agent runtime; verify per task
-- Active sub-agent rename operation: runtime-dependent; do not assume availability
-- Display-name readback method: inspect the returned sub-agent identity in the task context
-- Is `alias_only` a stop condition: yes
-
-If creation-time naming or readback is unavailable, record `alias_only` and do not claim that a visible rename or independent review was verified.
-
-## Task Routing
-
-- Class A / Luna: bounded, mechanical, low-risk work
-- Class B / Terra: ordinary implementation, testing, and exploration
-- Class C / Sol: complex or ambiguous work
-- Class D / Sol: high-impact work; independent review and Human Approval remain required
-- Do not lower the required capability tier to preserve quota. If a required Sol-class capability is unavailable, stop and report the task as blocked.
+- 採用版の共通標準に従い、変更の影響に応じてモデル、分担、独立レビュー、検証を選ぶ。依頼範囲と案件固有の明示的な制限を守る。
+- サブエージェントの命名には短い水生生物名を使う。画面表示名を読み戻せない場合も、必要なレビューは依頼し、担当の識別子と結果を記録して作業を進める。
 
 ## Non-Negotiable Safety Rules
 
@@ -34,7 +22,7 @@ If creation-time naming or readback is unavailable, record `alias_only` and do n
 
 ## Approval-Gated Operations
 
-- Production deployment: mixhostへの本番反映は実行直前にTAKIWAKI Daisukeの明示承認を得る。
+- Production deployment: mixhostへの本番反映はTAKIWAKI Daisukeの明示承認を得る。確定した公開範囲の承認がすでにある場合は再取得しない。
 - Database migration or destructive data operation: 現在はDB・migrationを使用しない。将来導入時は別途承認する。
 - Real email or notification: 実メール送信、フォームの本番送信先接続、自動返信の有効化は実行直前に承認を得る。
 - Real payment or billing: 対象外。
@@ -56,10 +44,10 @@ If creation-time naming or readback is unavailable, record `alias_only` and do n
 - Core business rules: トップは自社製品と商品化支援の2入口。自社製品側と商品化支援側のナビゲーションを分ける。
 - Content boundary: 製品・実績・サービスは静的データと表示コンポーネントを分離し、将来microCMSへ置き換え可能にする。
 - External integrations: 初期公開ではCMSを使用しない。フォーム送信はAstro UIとmixhost PHPを分離する。
-- Deployment and rollback: GitHub Pagesは現行Review、`dev.inbes.jp`のCloudflare Pagesは導入予定のStaging、mixhostはProductionとする。Staging稼働開始まではGitHub Pagesを確認用として維持する。公開前はビルド、リンク監査、差分確認を行い、問題時は直前の承認済みリリースへ戻す。
+- Deployment and rollback: GitHub Pagesは現行Review、`dev.inbes.jp`のCloudflare Pagesは導入予定のStaging、mixhostはProductionとする。Staging稼働開始まではGitHub Pagesを確認用として維持する。ビルド、リンク監査、差分確認は変更に応じて行い、問題時は直前の承認済みリリースへ戻せるようにする。
 - Staging exposure: `dev.inbes.jp`はCloudflare Pagesの固定URLとし、Cloudflare Accessによる許可対象者限定、`noindex, nofollow`、本番フォーム送信先への非接続を必須とする。未構築・停止中の環境を稼働中と記録しない。
 - Staging content: 外部確認へ出す内容は承認済みまたは確認依頼対象に限定する。未公開の顧客名、個人情報、秘密値、実運用の送信先を含めない。
-- Required test commands: `npm run build`、`npm run check:links`、`git diff --check`。標準ファイル検証には`python .agents/tools/validate_repository.py --root .agents --knowledge-only`を使用する。
+- 変更箇所に応じた検証コマンド: `npm run build`、`npm run check:links`、`git diff --check`。標準ファイル検証には`python .agents/tools/validate_repository.py --root .agents --knowledge-only`を使用する。
 
 ## Design and Accessibility
 
@@ -69,17 +57,17 @@ If creation-time naming or readback is unavailable, record `alias_only` and do n
 
 ## Knowledge Candidate Automation
 
-作業完了時に、Codexは次の条件で再利用可能な知見の有無を自動確認する。
+再利用可能な知見を案件内で記録する場合は、次の条件を確認する。
 
 - 複数案件や類似案件へ適用できるパターン、失敗防止策、判断、教訓である
 - 事実・推測・仮説を分離できる
 - 顧客名、個人情報、秘密値、実運用URL、内部識別子を除外できる
 - 再現可能な根拠と適用条件・限界を記録できる
 
-条件を満たす場合は、`.agents/knowledge/`へ`candidate`状態で登録し、作業完了報告に候補IDと概要を記載する。条件を満たさない場合は、候補を作成せず理由だけを報告する。
+条件を満たす知見は、`.agents/knowledge/`へ`candidate`状態で記録できる。
 
 候補から`approved`以降への状態変更、共通知見や標準への昇格、共通標準Repoへの送信は自動で行わない。独立レビューとHuman Approvalが必要である。
 
 ## Standard Exceptions
 
-現在、承認済みの例外はない。例外は`.agents/STANDARD_OVERRIDES.md`だけに記録する。
+`.agents/STANDARD_OVERRIDES.md`は旧版の例外の履歴として参照する。明示的な案件固有の制限と公開待ち指示を維持する。

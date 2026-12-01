@@ -30,7 +30,7 @@ python3 scripts/nas-release.py \
 
 これはアップロードしない。最新サーバーデータとの全候補照合、変更前データの退避、修正候補保存、`plan.json` の作成だけを行う。credentialsは登録済みINBES専用NASアダプター内で取得し、ログやGitに書かない。別サイトのアダプターは拒否する。
 
-4. `plan.json` の対象・旧/新SHA・退避・差分と表示を独立Reviewerが確認する。review JSONは `verdict: PASS` と、その固定 `plan.json` バイト列のSHA256である `plan_sha256` を記録する。本人の対象範囲を指定した公開承認も記録する。変更なしなら公開不要。
+4. この転送スクリプトの適用を選ぶ場合は、独立Reviewerが `plan.json` の対象・旧/新SHA・退避・差分と表示を確認し、review JSONに `verdict: PASS` と固定 `plan.json` のSHA256を `plan_sha256` として記録する。表示名の確認は公開の条件にしない。本人から受領した対象範囲の公開承認を記録する。変更なしなら公開不要。
 5. 公開対象が確定したときだけ、同じstate/excludedを使い `apply --review REVIEW_JSON --approval APPROVAL_RECORD` を指定する。過去の別作業の承認を新しい公開へ流用しない。
 6. FTPS読み戻し後、HTTPS・PC/mobile・変更した利用導線を確認する。CloudflareのCSS/画像キャッシュはFTP上書きだけでは即時反映しない場合がある。必要なら参照HTMLへバージョンを付けた限定変更をレビューする。
 7. 結果・承認・退避・未確認事項をNASのsite.md/history.mdへ記録し、GitHubのソースを同じ状態へ揃える。Mac同期は別途確認する。

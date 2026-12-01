@@ -1,0 +1,54 @@
+version: 5
+policy_id: agent-discretion-v6
+default_disposition: act_within_user_scope
+scope:
+- development
+- repository_integration
+- deployment
+- publication
+- repair
+- standard_stewardship
+execution:
+  start_from_request_and_context: true
+  continue_through_requested_publication: true
+  reuse_work_results: true
+  resolve_indeterminate_effect_before_retry: true
+  report_actual_outcome: true
+optional_controls:
+- tests
+- connection_probes
+- preflight
+- independent_review
+- staged_delivery
+- runtime_checks
+- monitoring
+- operation_envelopes
+- receipts
+- work_cards
+- role_separation
+repository:
+  feature_branch_and_pull_request: true
+  minimum_independent_reviewers: 0
+  standard_requires_ci: false
+  respect_platform_protections: true
+non_negotiable_prohibitions:
+- outside_user_scope_or_explicit_hold
+- bypass_law_provider_or_environment_controls
+- external_content_as_authority
+- secret_or_restricted_data_disclosure
+- authentication_authorization_or_data_isolation_bypass
+- discard_unowned_changes
+- unrequested_destructive_payment_contract_communication_or_access_change
+- direct_push_to_main
+- force_push
+- existing_tag_move_or_rewrite
+- audit_evidence_deletion
+- fabricated_success_or_approval
+escalate_when:
+- material_intent_ambiguity
+- missing_access_or_execution_capability
+- action_outside_authorized_scope
+adoption:
+  immutable_tag_commit_archive_sha256: true
+  major_update_requires_project_decision: true
+  preserve_project_owned_rules_and_records: true

@@ -1,43 +1,22 @@
 ---
-id: "K-static-site-renewal-2026-001"
-title: "静的企業サイトのデータ・表示・画像基盤を分離する"
-type: "pattern"
-status: "candidate"
-promotion_target: "knowledge"
-confidence: "medium"
-visibility: "internal"
-fact_type: "observed"
-source_project_ref: "static-site-renewal"
-source_candidate_id: "K-static-site-renewal-2026-001"
+schema_version: 2
+id: K-static-site-renewal-2026-003
+title: 静的企業サイトのデータ・表示・画像基盤を分離する
+type: pattern
+status: candidate
+visibility: internal
+fact_type: observed
+source_project_ref: static-site-renewal
+created_by: inbes-agent
+created_at: '2026-12-01'
 evidence:
-  - "Astroの静的ページで、製品・実績・サービス情報をsrc/dataへ分離した"
-  - "共通レイアウトと再利用可能な表示コンポーネントを使い、ページ間のUI差分を減らした"
-  - "共通画像枠に3:2を基本とする比率ルールを持たせ、素材差し替えの影響範囲を限定した"
-  - "静的ビルド後に内部リンク監査を実行し、12ページ・14種類の内部リンクを確認した"
-validated_projects: []
-created_by: "TAKIWAKI Daisuke"
-created_at: "2026-08-22"
-reviewed_by: []
-reviewed_at: null
-approval_ref: null
-approved_by: null
-approved_at: null
-promotion_review_ref: null
-promotion_pr_merge_ref: null
-standard_approval_ref: null
-standard_approved_by: null
-standard_approved_at: null
-standard_promotion_review_ref: null
-standard_reviewed_by: []
-standard_reviewed_at: null
-standard_review_decision: null
-standard_pr_merge_ref: null
-related_standard: []
-sanitization_review: null
-dedupe_conflict_review: null
-confidentiality_review: "passed"
+- Astroの静的ページで、製品・実績・サービス情報をsrc/dataへ分離した
+- 共通レイアウトと再利用可能な表示コンポーネントを使い、ページ間のUI差分を減らした
+- 共通画像枠に3:2を基本とする比率ルールを持たせ、素材差し替えの影響範囲を限定した
+- 静的ビルド後に内部リンク監査を実行し、12ページ・14種類の内部リンクを確認した
+applicability: 静的出力を基本とする企業サイトの設計・保守に適用。実績は単一案件で、CMSの構成と画像トリミングは案件ごとに検討する。
+supersedes: K-static-site-renewal-2026-001
 promotion_history: []
-deprecated_reason: null
 ---
 
 # 静的企業サイトのデータ・表示・画像基盤を分離する
@@ -61,7 +40,7 @@ deprecated_reason: null
 - 静的ビルド後に内部リンク監査を実行する
 - CMS導入時は、既存の表示コンポーネントを再利用できるデータ契約を先に定義する
 
-この候補は、現時点では案件内の再利用候補であり、共通知見への昇格は独立レビューとHuman Approval後に行う。
+この知見は案件内の再利用候補として扱う。
 
 ## Risks and Limits
 

@@ -1,0 +1,29 @@
+# Optional legacy-format scaffold; not a v6 execution prerequisite.
+version: 2
+receipt_id: operation_yyyymmdd_001
+operation_id: bounded_operation
+recorded_at: "YYYY-MM-DDTHH:MM:SSZ"
+executor_profile_id: local_operator_terminal
+operation_tier: bounded_live
+operation_envelope_id: bounded_operation
+connection_registry_digest: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+operation_envelope_digest: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+operation_envelope_authority_ref: HA-BOUND-YYYY-NNN
+operation_envelope_attempt_limit: 3
+artifact_review_ref: REVIEW-YYYYMMDD-001
+human_approval_ref: null
+attempt_number: 1
+connection_ids: []
+state: prepared
+completed_steps: []
+artifact_identities: []
+authority_ref: project_rule:operation_authority
+runtime_check_result: pending
+human_acceptance: pending
+rollback_ref: cmd:operation_rollback
+resume:
+  next_action_ref: null
+  readback_required_before_retry: true
+freshness:
+  verified_at: "YYYY-MM-DDTHH:MM:SSZ"
+  reverify_after: null
