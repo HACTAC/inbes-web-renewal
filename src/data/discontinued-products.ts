@@ -10,6 +10,7 @@ export type DiscontinuedProduct = {
   models?: string[];
   images?: DiscontinuedProductImage[];
   url?: string;
+  relatedNotice?: { label: string; href: string };
 };
 
 export type DiscontinuedProductCategory = {
@@ -35,7 +36,11 @@ export const discontinuedProductCategories: DiscontinuedProductCategory[] = [
             alt: "Cubele IBP-200SとIBP-500Sの製品写真"
           }
         ],
-        url: "https://inbes.jp/cubele/ibp200_500/"
+        url: "https://inbes.jp/cubele/ibp200_500/",
+        relatedNotice: {
+          label: "IBP-500S 自主回収・点検のお知らせ",
+          href: "/news/ibp-500s-recall/"
+        }
       }
     ]
   },

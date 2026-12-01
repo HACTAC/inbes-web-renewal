@@ -52,6 +52,11 @@ const discontinuedProducts = discontinuedProductCategories.flatMap((category) =>
             <span class="shrink-0 text-xl text-primary transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
             {product.url && <span class="sr-only">（新しいタブで開きます）</span>}
           </a>
+          {product.relatedNotice && (
+            <p class="px-3 pb-4 text-sm sm:px-5">
+              <a class="text-link underline" href={withBase(product.relatedNotice.href)}>{product.relatedNotice.label}</a>
+            </p>
+          )}
         </li>
       ))}
     </ul>
