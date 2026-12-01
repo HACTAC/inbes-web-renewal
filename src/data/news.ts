@@ -10,7 +10,7 @@ export type NewsItem = {
   category: string;
   title: string;
   summary: string;
-  sections: NewsSection[];
+  sections?: NewsSection[];
   relatedLink?: {
     label: string;
     href: string;
@@ -20,6 +20,18 @@ export type NewsItem = {
 export const getNewsHref = (item: Pick<NewsItem, "slug">) => `/news/${item.slug}/`;
 
 export const newsItems: NewsItem[] = [
+  {
+    slug: "ibp-500s-recall",
+    date: "2026.11.30",
+    dateTime: "2026-11-30",
+    category: "重要なお知らせ",
+    title: "ポータブル電源「IBP-500S」自主回収・点検のご案内とお詫び",
+    summary: "対象製品の使用・充電を直ちに中止してください。",
+    relatedLink: {
+      label: "製品サポートのお問い合わせフォーム",
+      href: "/contact/support/"
+    }
+  },
   {
     slug: "corporate-site-renewal",
     date: "2026.10.09",
