@@ -1,37 +1,21 @@
 ---
-id: "K-static-site-renewal-2026-002"
-title: "企業サイトのコンテンツ幅を用途別の階層で管理する"
-type: "pattern"
-status: "candidate"
-promotion_target: "knowledge"
-confidence: "medium"
-visibility: "internal"
-fact_type: "observed"
-source_project_ref: "static-site-renewal"
-source_candidate_id: "K-static-site-renewal-2026-002"
+schema_version: 2
+id: K-static-site-renewal-2026-004
+title: 企業サイトのコンテンツ幅を用途別の階層で管理する
+type: pattern
+status: candidate
+visibility: internal
+fact_type: observed
+source_project_ref: static-site-renewal
+created_by: project-agent
+created_at: '2026-12-01'
 evidence:
-  - "企業サイトの外枠を、広幅1728px・標準1440px・構造化コンテンツ1200px・可読本文960pxの4段階へ分離した"
-  - "1920pxと2560pxで一覧・カード・工程表示を確認し、広幅画面での間延びと過度な左右分散を抑えた"
-  - "390pxで一覧・実績カード・フォームを確認し、90%幅による余白と1列化を維持した"
-  - "静的ビルド、内部リンク監査、差分検査が完了した"
-validated_projects: []
-created_by: "TAKIWAKI Daisuke"
-created_at: "2026-09-13"
-reviewed_by: []
-reviewed_at: null
-approval_ref: null
-approved_by: null
-approved_at: null
-promotion_review_ref: null
-standard_approval_ref: null
-standard_approved_by: null
-standard_approved_at: null
-standard_promotion_review_ref: null
-standard_reviewed_by: []
-standard_reviewed_at: null
-standard_review_decision: null
-related_standard: []
-confidentiality_review: "passed"
+- 企業サイトの外枠を、広幅1728px・標準1440px・構造化コンテンツ1200px・可読本文960pxの4段階へ分離した
+- 1920pxと2560pxで一覧・カード・工程表示を確認し、広幅画面での間延びと過度な左右分散を抑えた
+- 390pxで一覧・実績カード・フォームを確認し、90%幅による余白と1列化を維持した
+- 静的ビルド、内部リンク監査、差分検査が完了した
+applicability: 静的企業サイトのレスポンシブ設計に適用。幅の数値は単一案件での観測で、ブランド仕様と表示内容に合わせて調整する。
+supersedes: K-static-site-renewal-2026-002
 promotion_history: []
 ---
 

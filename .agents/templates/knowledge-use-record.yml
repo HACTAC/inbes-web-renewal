@@ -1,0 +1,21 @@
+# Optional legacy-format scaffold; not a v6 execution prerequisite.
+id: "KU-YYYY-001"
+knowledge_id: "K-anon-project-YYYY-001"
+knowledge_status_at_use: "candidate"
+knowledge_source_commit: "0000000000000000000000000000000000000000"
+source_standard_tag: "v1.3.0"
+use_mode: "exploratory"
+risk_class: "low"
+guardrail_class: "ordinary_reversible"
+reversible: true
+applicability: "Describe why the knowledge may apply without identifying a customer, tenant, person, URL, or internal path."
+decision_or_trial: "Describe the bounded decision or trial that actually occurred."
+verification:
+  - "Describe one reproducible, non-sensitive verification result."
+outcome: "pending"
+used_at: "YYYY-MM-DD"
+recorded_at: "YYYY-MM-DD"
+recorded_by: "responsible-agent-or-role"
+expires_at: "YYYY-MM-DD"
+rollback: "Describe how to return to the prior verified state."
+approval_ref: null

@@ -1,0 +1,8 @@
+# Optional legacy-format scaffold; not a v6 execution prerequisite.
+version: 1
+# Optional per envelope. Omission preserves v5.0 behavior:
+# delivery_mode: coupled
+# release_mode: automatic
+# Use delivery_mode: separated with release_mode: owner_signal only when the
+# platform can deploy the reviewed artifact without exposing or activating it.
+envelopes: []

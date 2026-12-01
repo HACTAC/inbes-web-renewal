@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/HACTAC/ai-agent-development-standard/blob/main/schemas/connection-registry.schema.json",
+  "title": "Project connection continuity registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "registry_id", "catalog_source", "connections"],
+  "properties": {
+    "version": {"const": 1},
+    "registry_id": {"$ref": "#/$defs/slug"},
+    "catalog_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "locator_ref", "revision"],
+      "properties": {
+        "mode": {"enum": ["project_local", "organization_private"]},
+        "locator_ref": {"$ref": "#/$defs/projectRuleRef"},
+        "revision": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"mode": {"const": "organization_private"}}},
+          "then": {"properties": {"revision": {"type": "string"}}}
+        },
+        {
+          "if": {"properties": {"mode": {"const": "project_local"}}},
+          "then": {"properties": {"revision": {"type": "null"}}}
+        }
+      ]
+    },
+    "execution_profiles": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {"$ref": "#/$defs/executionProfile"}
+    },
+    "connections": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {"$ref": "#/$defs/connection"}
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,63}$"
+    },
+    "locatorRef": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{1,127}$"
+    },
+    "projectRuleRef": {
+      "type": "string",
+      "pattern": "^project_rule:[a-z][a-z0-9_-]{1,63}$"
+    },
+    "commandRef": {
+      "type": "string",
+      "pattern": "^cmd:[a-z][a-z0-9_-]{1,63}$"
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "purpose",
+        "environment_class",
+        "owner_ref",
+        "target_locator",
+        "credential_locator",
+        "expected_identity_ref",
+        "command_refs",
+        "approval_boundary_ref",
+        "freshness",
+        "bootstrap_or_recovery_ref"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/slug"},
+        "kind": {"enum": ["ssh", "cloudflare", "tailscale", "https", "other"]},
+        "purpose": {"type": "string", "minLength": 1, "maxLength": 160},
+        "environment_class": {"enum": ["local", "development", "staging", "production", "shared"]},
+        "owner_ref": {"$ref": "#/$defs/projectRuleRef"},
+        "target_locator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "ref"],
+          "properties": {
+            "kind": {"enum": ["ssh_config_alias", "named_cli_profile", "restricted_inventory", "local_config"]},
+            "ref": {"$ref": "#/$defs/locatorRef"}
+          }
+        },
+        "credential_locator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "ref"],
+          "properties": {
+            "kind": {"enum": ["ssh_agent", "keychain", "secret_manager", "mounted_bundle", "env_name", "interactive", "none"]},
+            "ref": {"$ref": "#/$defs/locatorRef"}
+          }
+        },
+        "expected_identity_ref": {"$ref": "#/$defs/projectRuleRef"},
+        "command_refs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["preflight", "connect", "identity_readback", "recovery"],
+          "properties": {
+            "preflight": {"$ref": "#/$defs/commandRef"},
+            "connect": {"$ref": "#/$defs/commandRef"},
+            "identity_readback": {"$ref": "#/$defs/commandRef"},
+            "disconnect": {"$ref": "#/$defs/commandRef"},
+            "recovery": {"$ref": "#/$defs/commandRef"},
+            "rollback": {"$ref": "#/$defs/commandRef"}
+          }
+        },
+        "approval_boundary_ref": {"$ref": "#/$defs/projectRuleRef"},
+        "execution_context": {"$ref": "#/$defs/executionContext"},
+        "freshness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["verified_at", "reverify_after"],
+          "properties": {
+            "verified_at": {"type": ["string", "null"], "format": "date"},
+            "reverify_after": {"type": ["string", "null"], "format": "date"}
+          }
+        },
+        "bootstrap_or_recovery_ref": {"$ref": "#/$defs/projectRuleRef"}
+      }
+    },
+    "executionContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_profile_ids",
+        "preferred_profile_id",
+        "handoff_ref",
+        "receipt_readback_ref",
+        "resume_receipt_required"
+      ],
+      "properties": {
+        "allowed_profile_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/slug"}
+        },
+        "preferred_profile_id": {"$ref": "#/$defs/slug"},
+        "handoff_ref": {
+          "oneOf": [
+            {"$ref": "#/$defs/commandRef"},
+            {"type": "null"}
+          ]
+        },
+        "receipt_readback_ref": {"$ref": "#/$defs/commandRef"},
+        "resume_receipt_required": {"type": "boolean"}
+      }
+    },
+    "executionProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "owner_ref",
+        "capability_ids",
+        "unavailable_capability_ids",
+        "connection_ids",
+        "constraint_refs",
+        "human_input_mode",
+        "readiness_ref",
+        "freshness"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/slug"},
+        "kind": {
+          "enum": ["desktop_app", "cli_container", "local_terminal", "remote_host", "other"]
+        },
+        "owner_ref": {"$ref": "#/$defs/projectRuleRef"},
+        "capability_ids": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/slug"}
+        },
+        "unavailable_capability_ids": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/slug"}
+        },
+        "connection_ids": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/slug"}
+        },
+        "constraint_refs": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/projectRuleRef"}
+        },
+        "human_input_mode": {
+          "enum": [
+            "none",
+            "secure_local_entry",
+            "approval_only",
+            "secure_local_entry_and_approval"
+          ]
+        },
+        "readiness_ref": {"$ref": "#/$defs/commandRef"},
+        "freshness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["verified_at", "reverify_after"],
+          "properties": {
+            "verified_at": {"type": ["string", "null"], "format": "date"},
+            "reverify_after": {"type": ["string", "null"], "format": "date"}
+          }
+        }
+      }
+    }
+  }
+}

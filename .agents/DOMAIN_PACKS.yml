@@ -1,0 +1,66 @@
+version: 5
+mode: advisory
+domain_packs:
+  code:
+    sources:
+    - project_rules
+    - project_requirements
+    - repository_state
+    possible_checks:
+    - applicable_syntax_or_schema
+    - targeted_regression
+    - exact_diff
+  website:
+    sources:
+    - project_rules
+    - hosting_and_framework_constraints
+    - site_directory_and_public_root_layout
+    - deployment_and_private_storage_boundaries
+    possible_checks:
+    - nonsecret_http_access_denial_before_secret_placement
+    - private_file_permissions_and_application_path_guards
+    - secret_exclusion_from_git_build_upload_and_cleanup
+    - deployment_path_consistency_and_recovery
+  brand_os:
+    sources:
+    - project_rules
+    - approved_brand_system
+    - approved_asset_library
+    possible_checks:
+    - terminology_consistency
+    - claim_source_check
+    - representative_application
+  documents:
+    sources:
+    - project_rules
+    - retention_and_ownership_rules
+    - approved_classification_rules
+    - document_inventory
+    possible_checks:
+    - duplicate_check
+    - reference_integrity
+    - retention_and_access_check
+  markdown:
+    sources:
+    - project_rules
+    - approved_source_material
+    - information_architecture
+    possible_checks:
+    - front_matter_when_applicable
+    - heading_structure
+    - relative_links
+    - source_attribution
+    - formatting
+  knowledge_intake:
+    sources:
+    - project_rules
+    - adopted_common_standard
+    - knowledge_lifecycle_governance
+    - frozen_knowledge_records
+    - sanitized_use_evidence
+    possible_checks:
+    - knowledge_use_schema
+    - provenance_and_status
+    - confidentiality_and_reidentification
+    - dedupe_and_conflict
+    - evidence_traceability

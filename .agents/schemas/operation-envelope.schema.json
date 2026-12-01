@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project-owned bounded-live operation envelopes",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "envelopes"],
+  "properties": {
+    "version": {"const": 1},
+    "envelopes": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {"$ref": "#/$defs/envelope"}
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,63}$"
+    },
+    "slugList": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/id"}
+    },
+    "commandRefs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^cmd:[a-z][a-z0-9_-]{1,63}$"
+      }
+    },
+    "projectRuleRef": {
+      "type": "string",
+      "pattern": "^project_rule:[a-z][a-z0-9_-]{1,63}$"
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "tier",
+        "owner_ref",
+        "authority_ref",
+        "approved_at",
+        "expires_at",
+        "target_refs",
+        "connection_ids",
+        "artifact_types",
+        "allowed_mutations",
+        "allowed_data_classes",
+        "allowed_external_effects",
+        "limit_refs",
+        "preflight_refs",
+        "runtime_check_refs",
+        "rollback_ref",
+        "stop_rule_ref",
+        "attempt_limit",
+        "receipt_required",
+        "post_delivery_human_acceptance"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "status": {"enum": ["proposed", "active", "inactive", "expired", "revoked"]},
+        "tier": {"const": "bounded_live"},
+        "owner_ref": {"$ref": "#/$defs/projectRuleRef"},
+        "authority_ref": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/#-]{2,127}$"
+        },
+        "approved_at": {"type": ["string", "null"], "format": "date"},
+        "expires_at": {"type": ["string", "null"], "format": "date"},
+        "target_refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/projectRuleRef"}
+        },
+        "connection_ids": {"$ref": "#/$defs/slugList"},
+        "artifact_types": {"$ref": "#/$defs/slugList"},
+        "delivery_mode": {
+          "enum": ["coupled", "separated"],
+          "default": "coupled"
+        },
+        "release_mode": {
+          "enum": ["automatic", "owner_signal"],
+          "default": "automatic"
+        },
+        "allowed_mutations": {"$ref": "#/$defs/slugList"},
+        "allowed_data_classes": {"$ref": "#/$defs/slugList"},
+        "allowed_external_effects": {"$ref": "#/$defs/slugList"},
+        "limit_refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/projectRuleRef"}
+        },
+        "preflight_refs": {"$ref": "#/$defs/commandRefs"},
+        "runtime_check_refs": {"$ref": "#/$defs/commandRefs"},
+        "rollback_ref": {
+          "type": "string",
+          "pattern": "^cmd:[a-z][a-z0-9_-]{1,63}$"
+        },
+        "stop_rule_ref": {"$ref": "#/$defs/projectRuleRef"},
+        "attempt_limit": {"type": "integer", "minimum": 1, "maximum": 10},
+        "receipt_required": {"const": true},
+        "post_delivery_human_acceptance": {"const": "non_blocking"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "active"}}},
+          "then": {
+            "properties": {
+              "authority_ref": {"type": "string"},
+              "approved_at": {"type": "string", "format": "date"},
+              "expires_at": {"type": "string", "format": "date"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"release_mode": {"const": "owner_signal"}},
+            "required": ["release_mode"]
+          },
+          "then": {
+            "required": ["delivery_mode"],
+            "properties": {"delivery_mode": {"const": "separated"}}
+          }
+        }
+      ]
+    }
+  }
+}

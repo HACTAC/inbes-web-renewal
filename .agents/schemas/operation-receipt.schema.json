@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/HACTAC/ai-agent-development-standard/blob/main/schemas/operation-receipt.schema.json",
+  "title": "Non-secret resumable operation receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "receipt_id",
+    "operation_id",
+    "recorded_at",
+    "executor_profile_id",
+    "connection_ids",
+    "state",
+    "completed_steps",
+    "artifact_identities",
+    "authority_ref",
+    "rollback_ref",
+    "resume",
+    "freshness"
+  ],
+  "properties": {
+    "version": {"enum": [1, 2]},
+    "receipt_id": {"$ref": "#/$defs/slug"},
+    "operation_id": {"$ref": "#/$defs/slug"},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "executor_profile_id": {"$ref": "#/$defs/slug"},
+    "operation_tier": {"enum": ["read_only", "bounded_live", "protected_live"]},
+    "operation_envelope_id": {
+      "oneOf": [
+        {"$ref": "#/$defs/slug"},
+        {"type": "null"}
+      ]
+    },
+    "connection_registry_digest": {"$ref": "#/$defs/sha256"},
+    "operation_envelope_digest": {
+      "oneOf": [
+        {"$ref": "#/$defs/sha256"},
+        {"type": "null"}
+      ]
+    },
+    "operation_envelope_authority_ref": {
+      "oneOf": [
+        {"$ref": "#/$defs/stableRef"},
+        {"type": "null"}
+      ]
+    },
+    "operation_envelope_attempt_limit": {
+      "oneOf": [
+        {"type": "integer", "minimum": 1, "maximum": 10},
+        {"type": "null"}
+      ]
+    },
+    "artifact_review_ref": {
+      "oneOf": [
+        {"$ref": "#/$defs/stableRef"},
+        {"type": "null"}
+      ]
+    },
+    "human_approval_ref": {
+      "oneOf": [
+        {"$ref": "#/$defs/stableRef"},
+        {"type": "null"}
+      ]
+    },
+    "attempt_number": {"type": "integer", "minimum": 1, "maximum": 10},
+    "connection_ids": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/slug"}
+    },
+    "state": {
+      "enum": ["prepared", "verified", "applied", "failed", "rolled_back", "indeterminate"]
+    },
+    "completed_steps": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/slug"}
+    },
+    "artifact_identities": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {"$ref": "#/$defs/artifactIdentity"}
+    },
+    "authority_ref": {"$ref": "#/$defs/projectRuleRef"},
+    "runtime_check_result": {
+      "enum": ["not_applicable", "pending", "passed", "failed", "indeterminate"]
+    },
+    "human_acceptance": {
+      "enum": ["pending", "accepted", "changes_requested", "not_applicable"]
+    },
+    "rollback_ref": {"$ref": "#/$defs/commandRef"},
+    "resume": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["next_action_ref", "readback_required_before_retry"],
+      "properties": {
+        "next_action_ref": {
+          "oneOf": [
+            {"$ref": "#/$defs/commandRef"},
+            {"type": "null"}
+          ]
+        },
+        "readback_required_before_retry": {"type": "boolean"}
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verified_at", "reverify_after"],
+      "properties": {
+        "verified_at": {"type": "string", "format": "date-time"},
+        "reverify_after": {"type": ["string", "null"], "format": "date-time"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"version": {"const": 2}},
+        "required": ["version"]
+      },
+      "then": {
+        "required": [
+          "operation_tier",
+          "operation_envelope_id",
+          "connection_registry_digest",
+          "operation_envelope_digest",
+          "operation_envelope_authority_ref",
+          "operation_envelope_attempt_limit",
+          "artifact_review_ref",
+          "human_approval_ref",
+          "attempt_number",
+          "runtime_check_result",
+          "human_acceptance"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {"operation_tier": {"const": "bounded_live"}},
+        "required": ["operation_tier"]
+      },
+      "then": {
+        "properties": {
+          "operation_envelope_id": {"$ref": "#/$defs/slug"},
+          "operation_envelope_digest": {"$ref": "#/$defs/sha256"},
+          "operation_envelope_authority_ref": {"$ref": "#/$defs/stableRef"},
+          "operation_envelope_attempt_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "artifact_review_ref": {"$ref": "#/$defs/stableRef"},
+          "human_approval_ref": {"type": "null"},
+          "runtime_check_result": {
+            "enum": ["pending", "passed", "failed", "indeterminate"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"operation_tier": {"const": "protected_live"}},
+        "required": ["operation_tier"]
+      },
+      "then": {
+        "properties": {
+          "operation_envelope_id": {"type": "null"},
+          "operation_envelope_digest": {"type": "null"},
+          "operation_envelope_authority_ref": {"type": "null"},
+          "operation_envelope_attempt_limit": {"type": "null"},
+          "artifact_review_ref": {"$ref": "#/$defs/stableRef"},
+          "human_approval_ref": {"$ref": "#/$defs/stableRef"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"operation_tier": {"const": "read_only"}},
+        "required": ["operation_tier"]
+      },
+      "then": {
+        "properties": {
+          "operation_envelope_id": {"type": "null"},
+          "operation_envelope_digest": {"type": "null"},
+          "operation_envelope_authority_ref": {"type": "null"},
+          "operation_envelope_attempt_limit": {"type": "null"},
+          "human_approval_ref": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {"const": "applied"}
+        },
+        "required": ["state"]
+      },
+      "then": {
+        "properties": {
+          "runtime_check_result": {"const": "passed"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {"enum": ["failed", "indeterminate"]}
+        },
+        "required": ["state"]
+      },
+      "then": {
+        "properties": {
+          "resume": {
+            "properties": {
+              "next_action_ref": {"$ref": "#/$defs/commandRef"},
+              "readback_required_before_retry": {"const": true}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {"enum": ["prepared", "verified"]}
+        },
+        "required": ["state"]
+      },
+      "then": {
+        "properties": {
+          "resume": {
+            "properties": {
+              "next_action_ref": {"$ref": "#/$defs/commandRef"}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stableRef": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/#-]{2,127}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,63}$"
+    },
+    "projectRuleRef": {
+      "type": "string",
+      "pattern": "^project_rule:[a-z][a-z0-9_-]{1,63}$"
+    },
+    "commandRef": {
+      "type": "string",
+      "pattern": "^cmd:[a-z][a-z0-9_-]{1,63}$"
+    },
+    "artifactIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "algorithm", "value"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "source_commit",
+            "application_artifact",
+            "tooling_bundle",
+            "deployment_plan",
+            "configuration"
+          ]
+        },
+        "algorithm": {"enum": ["git_commit", "sha256"]},
+        "value": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"algorithm": {"const": "git_commit"}}},
+          "then": {"properties": {"value": {"pattern": "^[0-9a-f]{40}$"}}}
+        },
+        {
+          "if": {"properties": {"algorithm": {"const": "sha256"}}},
+          "then": {"properties": {"value": {"pattern": "^[0-9a-f]{64}$"}}}
+        }
+      ]
+    }
+  }
+}
