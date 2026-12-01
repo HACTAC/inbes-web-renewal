@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/Icon.astro";
+import Ibp500sRecall from "@/components/news/Ibp500sRecall.astro";
 import { getNewsHref, newsItems, type NewsItem } from "@/data/news";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { withBase } from "@/utils/paths";
@@ -36,13 +37,14 @@ const { item, newerItem, olderItem } = Astro.props;
           <span class="tag-support">{item.category}</span>
         </div>
         <h1 class="max-w-4xl text-[32px] font-semibold leading-[1.35] md:text-[42px] lg:text-[48px]">{item.title}</h1>
-        <p class="mt-7 text-sub">{item.summary}</p>
+        <p class:list={["mt-7", item.slug === "ibp-500s-recall" ? "font-bold text-red-800" : "text-sub"]}>{item.summary}</p>
       </div>
     </header>
 
     <div class="section container-copy">
       <div class="space-y-12">
-        {item.sections.map((section) => (
+        {item.slug === "ibp-500s-recall" && <Ibp500sRecall />}
+        {item.sections?.map((section) => (
           <section>
             {section.heading && <h2 class="heading-3 mb-5">{section.heading}</h2>}
             <div class="space-y-5 text-sub">
