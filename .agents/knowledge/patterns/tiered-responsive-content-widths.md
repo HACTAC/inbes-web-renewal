@@ -7,7 +7,7 @@ status: candidate
 visibility: internal
 fact_type: observed
 source_project_ref: static-site-renewal
-created_by: inbes-agent
+created_by: project-agent
 created_at: '2026-12-01'
 evidence:
 - 企業サイトの外枠を、広幅1728px・標準1440px・構造化コンテンツ1200px・可読本文960pxの4段階へ分離した

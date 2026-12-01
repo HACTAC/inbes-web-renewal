@@ -7,7 +7,7 @@ status: candidate
 visibility: internal
 fact_type: observed
 source_project_ref: static-site-renewal
-created_by: inbes-agent
+created_by: project-agent
 created_at: '2026-12-01'
 evidence:
 - Astroの静的ページで、製品・実績・サービス情報をsrc/dataへ分離した
