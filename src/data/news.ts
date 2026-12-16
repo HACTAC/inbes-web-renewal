@@ -21,6 +21,34 @@ export const getNewsHref = (item: Pick<NewsItem, "slug">) => `/news/${item.slug}
 
 export const newsItems: NewsItem[] = [
   {
+    slug: "year-end-holidays-2026",
+    date: "2026.12.16",
+    dateTime: "2026-12-16",
+    category: "お知らせ",
+    title: "年末年始休業のお知らせ",
+    summary: "2026年12月26日（土）から2027年1月4日（月）まで休業いたします。",
+    sections: [
+      {
+        paragraphs: [
+          "平素より弊社製品をご愛顧いただき、誠にありがとうございます。",
+          "年末年始の営業について、下記のとおりご案内いたします。"
+        ]
+      },
+      {
+        heading: "年末年始の休業期間",
+        paragraphs: [
+          "2026年12月26日（土）～2027年1月4日（月）",
+          "2027年1月5日（火）より通常営業いたします。"
+        ]
+      },
+      {
+        paragraphs: [
+          "休業期間中はご不便をおかけいたしますが、何卒ご理解のほどお願い申し上げます。"
+        ]
+      }
+    ]
+  },
+  {
     slug: "ibp-500s-recall",
     date: "2026.11.30",
     dateTime: "2026-11-30",
